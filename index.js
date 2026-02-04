@@ -15,6 +15,7 @@ app.get('/', (req, res) => {
 app.get("/departments", (req, res) => {
     res.send(departments);
 }); 
+
 app.post("/departments", (req, res) => {
     let newDepartment = {
         id: departments.length + 1,
@@ -22,8 +23,24 @@ app.post("/departments", (req, res) => {
     };
     departments.push(newDepartment);
     res.send(departments);
-}); 
+});
+
+app.put("/departments/:id", (req, res) => {
+    let id = req.params.id;
+    let findD = departments.findIndex((e) => e.id == id);
+    if (findD == -1) res.send("ไม่พบข้อมูล")
+    departments[findD].name = req.body.name;
+    res.send(departments);
+});
+
+app.delete("/departments/:id", (req, res) => {
+    let id = req.params.id;
+    let findD = departments.findIndex((e) => e.id == id);
+    if (findD == -1) res.send("ไม่พบข้อมูล")
+    let deleteD = departments.splice(findD,1);
+    res.send(departments);
+});
 
 app.listen(port, () => {
     console.log("Server Starting on port", port);
-})
+});
